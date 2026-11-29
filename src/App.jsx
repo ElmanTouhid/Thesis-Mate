@@ -87,10 +87,6 @@ function ThesisDetailsForm({ workspace, onSave }) {
   const [errors, setErrors] = useState({})
   const [savedMessage, setSavedMessage] = useState('')
 
-  useEffect(() => {
-    setForm({ title: workspace.title, field: workspace.field, supervisor: workspace.supervisor, abstract: workspace.abstract })
-  }, [workspace.title, workspace.field, workspace.supervisor, workspace.abstract])
-
   function updateField(event) {
     const { name, value } = event.target
     setForm((current) => ({ ...current, [name]: value }))
