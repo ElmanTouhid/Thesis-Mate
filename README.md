@@ -2,98 +2,85 @@
 
 ### Your research journey, organized.
 
-ThesisMate is a modern, student-friendly thesis management dashboard designed to make academic research easier to organize and track.
+ThesisMate is a student-friendly thesis management workspace. It helps students keep thesis details, research objectives, and chapter progress in one place.
 
-From managing thesis objectives to monitoring chapter progress, ThesisMate brings your research workflow together in one simple workspace.
+**Live application:** https://thesis-mate-phi.vercel.app/
 
-       https://thesis-mate-phi.vercel.app/
----
+## Features
 
-## ✨ Features
+- **Dashboard:** View thesis details, completed objectives, chapter progress, and overall progress.
+- **Research details:** Add and edit a thesis title, field of study, supervisor, and research summary.
+- **Controlled forms:** Every form field is controlled by React state.
+- **Form validation:** Required fields and minimum text lengths are checked before saving.
+- **Objective tracker:** Add, complete, and delete research objectives.
+- **Chapter tracker:** Mark the five thesis chapters as complete or pending.
+- **Local persistence:** Workspace data is saved in browser localStorage and restored on the next visit.
+- **Client-side navigation:** Dashboard, Research, and About pages use React Router.
+- **Reusable UI:** Shared components accept props and children.
 
-- **Dashboard** — Get a quick overview of your thesis journey.
-- **Research Workspace** — Organize thesis details, objectives, and chapter progress.
-- **Progress Tracking** — Keep track of your academic milestones.
-- **Simple Navigation** — Move between sections without full-page reloads.
-- **Responsive Design** — A clean experience across different screen sizes.
-
-## 🎨 Design
-
-ThesisMate uses a modern visual style built around:
-
-- Deep navy and violet tones
-- Soft lavender accents
-- Clean cards and gradients
-- Minimal, student-friendly layouts
-
-## 🛠️ Built With
+## Technologies
 
 | Technology | Purpose |
-|---|---|
-| React | User interface |
-| Vite | Development and build tool |
-| React Router | Client-side navigation |
-| Tailwind CSS | Utility-first styling |
-| CSS | Custom visual design |
+| --- | --- |
+| React | Component-based user interface |
+| Vite | Development server and production build |
+| React Router | Single-page application navigation |
+| Tailwind CSS 4 | Utility-first styling |
+| shadcn/ui component pattern | Reusable, locally owned UI components |
+| React Hooks | State, persistence effects, and derived progress |
 
-## 📚 React Concepts
+## React concepts demonstrated
 
-This project demonstrates:
+- useState stores the workspace, controlled form values, validation errors, objectives, and chapter status.
+- useEffect synchronizes the workspace with localStorage.
+- useMemo calculates the overall completion percentage from objectives and chapters.
+- Props pass workspace data and event handlers between components.
+- children lets shared Card components wrap different content.
+- Controlled inputs use value and onChange.
+- Form validation prevents incomplete thesis details and short objectives from being submitted.
+- React Router changes pages without reloading the application.
 
-- React components
-- Props and children
-- Controlled inputs and form validation
-- `useState` and `useEffect`
-- React Router
-- Component and state management
+## Getting started
 
-## 🚀 Getting Started
+    git clone https://github.com/ElmanTouhid/Thesis-Mate.git
+    cd Thesis-Mate
+    npm install
+    npm run dev
 
-Clone the repository:
+Create a production build with npm run build and run lint checks with npm run lint.
 
-```bash
-git clone https://github.com/ElmanTouhid/Thesis-Mate.git
-```
+## Project structure
 
-Move into the project folder:
+    Thesis-Mate/
+    ├── public/
+    ├── src/
+    │   ├── components/
+    │   │   └── ui/
+    │   │       ├── badge.jsx
+    │   │       ├── button.jsx
+    │   │       ├── card.jsx
+    │   │       ├── input.jsx
+    │   │       ├── progress.jsx
+    │   │       └── textarea.jsx
+    │   ├── lib/
+    │   │   └── utils.js
+    │   ├── App.jsx
+    │   ├── App.css
+    │   ├── index.css
+    │   └── main.jsx
+    ├── components.json
+    ├── index.html
+    ├── package.json
+    └── vite.config.js
 
-```bash
-cd Thesis-Mate
-```
+## Data and privacy
 
-Install dependencies:
+ThesisMate stores workspace information in the browser's localStorage. It does not send thesis details to a server. Data is specific to the browser and device where it was entered.
 
-```bash
-npm install
-```
+## Project goal
 
-Start the development server:
-
-```bash
-npm run dev
-```
-
-## 🗺️ Project Structure
-
-```text
-Thesis-Mate/
-├── public/
-├── src/
-│   ├── App.jsx
-│   ├── App.css
-│   ├── index.css
-│   └── main.jsx
-├── index.html
-├── package.json
-└── vite.config.js
-```
-
-## 🎯 Project Goal
-
-ThesisMate is built as an academic project to explore React development, reusable components, routing, state management, and modern frontend design through a practical student-focused application.
+ThesisMate is an academic project for practicing React, controlled forms, validation, reusable components, hooks, routing, Tailwind CSS, and shadcn/ui component conventions.
 
 ---
 
-**Built with curiosity and a little bit of code. ✦**
-
-*ThesisMate — Make progress, one chapter at a time.*
+**ThesisMate — Make progress, one chapter at a time.**
