@@ -1,121 +1,144 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
+
+function Navbar() {
+  const links = [
+    { name: 'Dashboard', path: '/' },
+    { name: 'Research', path: '/research' },
+    { name: 'About', path: '/about' },
+  ]
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <nav className="navbar">
+      <NavLink to="/" className="logo">
+        Thesis<span>Mate.</span>
+      </NavLink>
+
+      <div className="nav-links">
+        {links.map((link) => (
+          <NavLink
+            key={link.path}
+            to={link.path}
+            end={link.path === '/'}
+            className={({ isActive }) =>
+              isActive ? 'nav-link active' : 'nav-link'
+            }
+          >
+            {link.name}
+          </NavLink>
+        ))}
+      </div>
+
+      <div className="nav-profile">
+        <div className="profile-avatar">S</div>
+        <span>Student Workspace</span>
+      </div>
+    </nav>
+  )
+}
+
+function Dashboard() {
+  return (
+    <main className="page-container">
+      <section className="hero-section">
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+          <p className="eyebrow">YOUR ACADEMIC WORKSPACE</p>
+          <h1>Turn your research into <span>reality.</span></h1>
+          <p className="hero-description">
+            Organize your ideas, track your progress, and keep your thesis
+            journey moving forward.
           </p>
+          <NavLink to="/research" className="primary-button">
+            Open my workspace →
+          </NavLink>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+        <div className="hero-visual">
+          <div className="visual-icon">✦</div>
+          <p>One idea at a time.</p>
+          <span>Your research journey starts here.</span>
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <section className="section-heading">
+        <div>
+          <p className="eyebrow">OVERVIEW</p>
+          <h2>Your research at a glance</h2>
+        </div>
+        <span className="status-pill">● Workspace ready</span>
+      </section>
+
+      <section className="stats-grid">
+        <div className="stat-card">
+          <span className="stat-icon">📚</span>
+          <p>Active thesis</p>
+          <h3>01</h3>
+          <span className="stat-note">Your current project</span>
+        </div>
+
+        <div className="stat-card">
+          <span className="stat-icon">🎯</span>
+          <p>Objectives</p>
+          <h3>00</h3>
+          <span className="stat-note">Goals to complete</span>
+        </div>
+
+        <div className="stat-card">
+          <span className="stat-icon">📈</span>
+          <p>Overall progress</p>
+          <h3>0%</h3>
+          <span className="stat-note">Your journey begins here</span>
+        </div>
+      </section>
+
+      <section className="bottom-section">
+        <div>
+          <p className="eyebrow">A LITTLE REMINDER</p>
+          <h2>Great research takes time.</h2>
+          <p>Stay organized, stay curious, and keep making progress.</p>
+        </div>
+        <div className="bottom-decoration">✧</div>
+      </section>
+    </main>
+  )
+}
+
+function Research() {
+  return (
+    <main className="page-container simple-page">
+      <p className="eyebrow">YOUR WORKSPACE</p>
+      <h1>Research <span>Workspace</span></h1>
+      <p>Manage your thesis details, objectives, and chapter progress here.</p>
+    </main>
+  )
+}
+
+function About() {
+  return (
+    <main className="page-container simple-page">
+      <p className="eyebrow">GET TO KNOW US</p>
+      <h1>About <span>ThesisMate.</span></h1>
+      <p>
+        ThesisMate is a simple workspace designed to help students organize
+        their thesis projects and track their academic progress.
+      </p>
+    </main>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <div className="app">
+        <Navbar />
+
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/research" element={<Research />} />
+          <Route path="/about" element={<About />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   )
 }
 
