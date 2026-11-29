@@ -6,7 +6,7 @@ ThesisMate is a modern, student-friendly thesis management dashboard designed to
 
 From managing thesis objectives to monitoring chapter progress, ThesisMate brings your research workflow together in one simple workspace.
 
-        https://thesis-mate-phi.vercel.app/
+       https://thesis-mate-phi.vercel.app/
 ---
 
 ## ✨ Features
