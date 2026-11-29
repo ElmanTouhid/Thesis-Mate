@@ -1,47 +1,58 @@
 # ThesisMate
 
-A simple thesis management dashboard that helps students organize research objectives and track chapter progress in one place.
+A simple thesis management application that helps students organize research objectives and track thesis chapter progress.
 
 ## Overview
 
-ThesisMate is a single-page React application designed to make thesis work easier to organize. Instead of keeping research tasks and chapter progress scattered across notes, students can use one dashboard to see what they need to do and how far they have progressed.
+ThesisMate is a **React Single Page Application (SPA)** built to make thesis work easier to manage. Students can keep their thesis information, objectives, and chapter progress organized in one application.
 
-The project is being built as a course assignment using React and modern frontend tools.
+The application can have multiple views, but it remains a single-page application. **React Router's `BrowserRouter`** handles navigation between routes without reloading the entire website.
+
+ThesisMate is designed for one thesis project at a time, keeping the experience and implementation simple.
 
 ## Planned Features
 
-- **Thesis details:** Add and validate the thesis title and basic research information.
-- **Research objectives:** Add objectives, mark them as complete, and keep track of unfinished tasks.
-- **Chapter tracker:** Track the progress of the five main thesis chapters.
-- **Progress summary:** View completed objectives and chapter progress at a glance.
-- **Local saving:** Keep the dashboard data in the browser using local storage, so it remains available after refreshing the page.
+- **Dashboard (`/`):** View an overview of thesis progress, completed objectives, and chapter status.
+- **Research (`/research`):** Add and validate thesis details, manage research objectives, and update chapter progress.
+- **About (`/about`):** Read a short introduction to ThesisMate.
+- **Local saving:** Store thesis information and progress in the browser using `localStorage`, so it remains available after refreshing the page.
 
 ## Technologies
 
-- **React** — reusable UI components and application logic
+- **React** — build the interface with reusable components
 - **Vite** — development server and build tool
-- **Tailwind CSS** — styling
-- **shadcn/ui** — selected reusable interface components
-- **React Router** — route setup for the single-page application
+- **React Router** — use `BrowserRouter`, `Routes`, and `Route` for navigation in the SPA
+- **Tailwind CSS** — style the application
+- **shadcn/ui** — use selected reusable UI components
 
 ## React Concepts Demonstrated
 
-This project will demonstrate:
-
-- Controlled form inputs and basic form validation
+- Controlled form inputs and form validation
 - Reusable components using props and children
 - React hooks: `useState` and `useEffect`
+- Client-side navigation with React Router
 - Component and state management
-- Client-side routing with React Router
 - Styling with Tailwind CSS and shadcn/ui
+
+## How Routing Works
+
+The application uses React Router with these routes:
+
+| Route | View |
+| --- | --- |
+| `/` | Dashboard |
+| `/research` | Research workspace |
+| `/about` | About ThesisMate |
+
+These are views within the same React application. React Router changes the displayed view without performing a full page reload.
 
 ## Data Storage
 
-ThesisMate is planned as a frontend-only application. It does not require an API or backend database. The dashboard will use the browser's local storage to save the user's thesis information and progress on that device.
+ThesisMate is planned as a frontend-only application. It does not require an external API, backend, or database. The application will use the browser's `localStorage` to save the student's thesis information and progress on that device.
 
 ## Getting Started
 
-Once the project source files have been added, install the dependencies and start the Vite development server:
+After the project source files have been added, install the dependencies and start the Vite development server:
 
 ```bash
 npm install
@@ -50,4 +61,4 @@ npm run dev
 
 ## Project Status
 
-**In development.** The repository currently contains the project README. Application features and source code will be added as development progresses.
+**In development.** The repository currently contains the project README. The application source code and features will be added during development.
