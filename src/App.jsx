@@ -84,7 +84,7 @@ function Dashboard({ workspace, progress, completedObjectives, completedChapters
 
 function ThesisDetailsForm({ workspace, onSave }) {
   const [form, setForm] = useState({ title: workspace.title, field: workspace.field, supervisor: workspace.supervisor, abstract: workspace.abstract })
-  const [errors, setErrors] = useState({})
+  const [errors, setErrors] = useState({})      //USE STATE FUNCTION
   const [savedMessage, setSavedMessage] = useState('')
 
   function updateField(event) {
@@ -188,7 +188,7 @@ function About() {
 
 function App() {
   const [workspace, setWorkspace] = useState(loadWorkspace)
-  useEffect(() => {
+  useEffect(() => {     //USE EFFECT USED HERE 
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace)) } catch { /* App remains usable if storage is unavailable. */ }
   }, [workspace])
   const completedObjectives = workspace.objectives.filter((item) => item.completed).length
