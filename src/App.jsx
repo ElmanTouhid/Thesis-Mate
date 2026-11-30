@@ -1,4 +1,4 @@
-//the core ofour project
+//the core of our project
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
 import { Badge } from './components/ui/badge'     //to import components that  app.jsx needs
 import { Button } from './components/ui/button'
