@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+//the core ofour project
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
-import { Badge } from './components/ui/badge'
+import { Badge } from './components/ui/badge'     //to import components that  app.jsx needs
 import { Button } from './components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card'
 import { Input } from './components/ui/input'
